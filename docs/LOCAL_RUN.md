@@ -11,8 +11,8 @@ Digital Life Dashboard is a portable browser application that runs from its chec
 | Preview optimized files (static only) | `pnpm preview:local -- --port=4300` | `pnpm preview:local -- --port=4300` |
 | Run the complete optimized local server | `pnpm start:local -- --port=4300` | `pnpm start:local -- --port=4300` |
 
-Use Node.js 20+ and pnpm. The launch script binds to `127.0.0.1` so the local dashboard is not exposed to the local network by default. Vite will report a nearby free port if the requested port is occupied. This makes the dashboard portable without a hosted website or native installer.
+Use Node.js 20+ and pnpm. The launch script binds to `127.0.0.1` so the local dashboard is not exposed to the local network by default. The Node server fails clearly if the selected port is occupied. This makes the dashboard portable without a hosted website or native installer.
 
 The dashboard itself runs without credentials. The optional AI widget needs your own server-side `AI_API_URL` and `AI_API_KEY` in an uncommitted local `.env` file; without them, the widget shows a recoverable unavailable state while all local-first features remain available. The local Node server loads that file. `preview:local` is static-only and does not include the AI endpoint; use `dev:local` during development or `start:local` for the complete optimized local server.
 
-> A Manus production URL will be recorded in this file and the README if this project is published through its managed-hosting interface. No production URL has been published for Digital Life Dashboard yet.
+> The public Render dashboard is static-only and does not use server credentials for AI insights. Local AI is optional and uses your own credentials.
