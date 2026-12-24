@@ -3,7 +3,7 @@ import { spawn } from "node:child_process";
 const mode = process.argv[2] ?? "dev";
 const args = process.argv.slice(3);
 const suppliedPort = args.find(arg => arg.startsWith("--port="))?.split("=")[1]
-  ?? args[args.indexOf("--port") + 1];
+  ?? (args.includes("--port") ? args[args.indexOf("--port") + 1] : undefined);
 const port = suppliedPort && !suppliedPort.startsWith("--") ? suppliedPort : process.env.PORT ?? "5173";
 
 if (!Number.isInteger(Number(port)) || Number(port) < 1 || Number(port) > 65535) {

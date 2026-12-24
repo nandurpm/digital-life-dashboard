@@ -10,9 +10,12 @@ export type InsightInput = {
   systemSignalCount: number;
 };
 
+const knownActivityTypes = new Set(["CommitCommentEvent","CreateEvent","DeleteEvent","ForkEvent","GollumEvent","IssueCommentEvent","IssuesEvent","MemberEvent","PublicEvent","PullRequestEvent","PullRequestReviewEvent","PullRequestReviewCommentEvent","PullRequestReviewThreadEvent","PushEvent","ReleaseEvent","SponsorshipEvent","WatchEvent"]);
+
 export function prepareInsightInput(config: { notes: string; quickLinks: unknown[] }, snapshot: SystemSnapshot | null, activity: GitHubActivity[]): InsightInput {
   const publicActivityTypes = activity.reduce<Record<string, number>>((result, item) => {
-    result[item.type] = (result[item.type] ?? 0) + 1;
+    const type = knownActivityTypes.has(item.type) ? item.type : "OtherEvent";
+    result[type] = (result[type] ?? 0) + 1;
     return result;
   }, {});
   const systemSignalCount = snapshot ? [snapshot.cpuCores, snapshot.memoryGiB, snapshot.storageQuotaGiB, snapshot.temperatureC].filter(value => value !== null).length : 0;

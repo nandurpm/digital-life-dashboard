@@ -97,3 +97,16 @@ describe("AI productivity insights", () => {
     await expect(requestProductivityInsights({ noteCharacterCount: 0, quickLinkCount: 0, publicActivityCount: 0, publicActivityTypes: {}, online: null, systemRuntime: null, systemSignalCount: 0 }, async () => new Response(JSON.stringify({ error: "AI service offline" }), { status: 503 }))).rejects.toThrow("AI service offline");
   });
 });
+
+describe("additional aggregate and configuration safeguards",()=>{
+  it("rejects repeated widget IDs and repeated quick link IDs",()=>{
+    const config=defaultConfig();
+    expect(()=>validateConfig({...config,widgets:[...config.widgets,config.widgets[0]]})).toThrow();
+    expect(()=>validateConfig({...config,quickLinks:[...config.quickLinks,config.quickLinks[0]]})).toThrow();
+  });
+  it("does not pass arbitrary event names into the aggregate payload",()=>{
+    const result=prepareInsightInput({notes:"",quickLinks:[]},null,[{id:"1",type:"synthetic private text",repo:"private/repo",createdAt:""}]);
+    expect(result.publicActivityTypes).toEqual({OtherEvent:1});
+    expect(JSON.stringify(result)).not.toContain("synthetic private text");
+  });
+});

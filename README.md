@@ -25,11 +25,11 @@ The first run includes local demo notes and quick links. No credentials are comm
 
 Digital Life Dashboard runs as a portable local browser application; it does not need the hosted website. Install Node.js 20+ and pnpm, then use `./run-local.sh` on Linux or `run-local.cmd` on Windows. Both launch the dashboard at `http://127.0.0.1:5173`; add `--port=4300` to choose another port. Build with `pnpm build` and use `pnpm preview:local -- --port=4300` for a static-only preview, or `pnpm start:local -- --port=4300` for the complete optimized local server, including the optional AI endpoint. The detailed guide is available in [`docs/LOCAL_RUN.md`](docs/LOCAL_RUN.md).
 
-No Manus production URL has been published for this project yet. When it is published, the URL will be documented here so users can choose between a managed link and the portable local app.
+The public Render link serves the dashboard without a server-key AI endpoint. Use the local installation for AI insights.
 
 ## AI productivity insights
 
-The optional AI widget is **user-triggered** and uses `gpt-5-mini` to turn privacy-minimized dashboard aggregates into small productivity suggestions. It excludes notes, quick-link content, GitHub usernames and repositories, account data, and raw system details. The dashboard remains fully usable if the model is not configured. For a portable local deployment, copy [`.env.example`](.env.example) to an uncommitted `.env` file and configure your own optional AI endpoint and key; see [`docs/AI_INSIGHTS.md`](docs/AI_INSIGHTS.md).
+The optional AI widget runs only in a local loopback installation with your own configured credentials and is **user-triggered** and uses `gpt-5-mini` to turn privacy-minimized dashboard aggregates into small productivity suggestions. It excludes notes, quick-link content, GitHub usernames and repositories, account data, and raw system details. The dashboard remains fully usable if the model is not configured. For a portable local deployment, copy [`.env.example`](.env.example) to an uncommitted `.env` file and configure your own optional AI endpoint and key; see [`docs/AI_INSIGHTS.md`](docs/AI_INSIGHTS.md).
 
 ## Theme and AI loading experience
 

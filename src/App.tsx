@@ -1,3 +1,4 @@
+import { isSafeQuickLink } from "./config";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
@@ -597,7 +598,8 @@ export default function App() {
                 {config.quickLinks.map((link) => (
                   <a
                     key={link.id}
-                    href={link.url}
+                    href={isSafeQuickLink(link.url) ? link.url : undefined}
+                    aria-disabled={!isSafeQuickLink(link.url)}
                     target="_blank"
                     rel="noreferrer"
                     className={`quick-link ${link.accent}`}
